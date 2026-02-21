@@ -1,0 +1,23 @@
+#!/bin/bash
+
+echo "[SafeExit] Initiating graceful shutdown..."
+
+# Notify crowns (optional logs)
+echo "[SafeExit] OrcaCrown → preparing to stop"
+echo "[SafeExit] Worker → preparing to stop"
+echo "[SafeExit] Drone → preparing to stop"
+echo "[SafeExit] Scout → preparing to stop"
+
+# Stop systemd crowns
+systemctl stop orcacrown.service
+systemctl stop txm-worker.service
+systemctl stop txm-drone.service
+systemctl stop txm-scout.service
+systemctl stop txm-gitpull.service
+systemctl stop teslar.service
+systemctl stop webhooks.service
+systemctl stop revenue.service
+systemctl stop sentinelxl.service
+
+echo "[SafeExit] All crowns stopped cleanly."
+echo "[SafeExit] Session closed with honor."
